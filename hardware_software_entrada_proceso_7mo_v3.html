@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hardware, Software y Proceso de la Información</title>
+<style>
+  :root{
+    --azul:#172554; --azul2:#2563EB; --celeste:#38BDF8; --verde:#10B981;
+    --naranja:#F59E0B; --rojo:#EF4444; --violeta:#7C3AED; --fondo:#F0F7FF;
+    --tarjeta:#FFFFFF; --texto:#162033; --suave:#526579; --linea:#D8E4F2;
+    --sombra:0 16px 38px rgba(15,23,42,.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Trebuchet MS','Segoe UI',system-ui,Arial,sans-serif;
+    color:var(--texto);
+    background:
+      radial-gradient(circle at 9% 6%, rgba(56,189,248,.28), transparent 23%),
+      radial-gradient(circle at 92% 10%, rgba(124,58,237,.20), transparent 24%),
+      radial-gradient(circle at 70% 84%, rgba(16,185,129,.18), transparent 22%),
+      linear-gradient(180deg,#F7FBFF 0%,#EAF4FF 58%,#FFFFFF 100%);
+    font-size:19px; line-height:1.55; padding-bottom:64px;
+  }
+  body::before{
+    content:""; position:fixed; inset:0;
+    background-image:linear-gradient(rgba(37,99,235,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,.055) 1px, transparent 1px);
+    background-size:38px 38px; pointer-events:none; z-index:-1;
+  }
+  header{
+    background:
+      radial-gradient(circle at 12% 15%, rgba(255,255,255,.19), transparent 20%),
+      radial-gradient(circle at 87% 18%, rgba(56,189,248,.36), transparent 22%),
+      linear-gradient(135deg,#0F172A 0%,#1E3A8A 48%,#0891B2 100%);
+    color:white; text-align:center; padding:42px 18px 34px; position:relative; overflow:hidden;
+  }
+  header::before,header::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.13);} 
+  header::before{width:260px;height:260px;right:-90px;top:-110px;} header::after{width:175px;height:175px;left:-60px;bottom:-85px;}
+  .badge{position:relative;display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:10px 18px;border-radius:999px;font-weight:950;letter-spacing:.4px;font-size:15px;margin-bottom:14px;}
+  .badge span{font-size:34px;line-height:1;}
+  h1{position:relative;margin:0 auto 12px;max-width:980px;font-size:clamp(36px,5vw,58px);line-height:1.04;font-weight:950;text-shadow:0 5px 18px rgba(0,0,0,.23);}
+  header p{position:relative;margin:0 auto;max-width:880px;font-size:20px;color:#EAF9FF;font-weight:850;}
+  .hero-flow{position:relative;margin:25px auto 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:13px;}
+  .flow-step{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.30);border-radius:999px;padding:11px 18px 11px 11px;font-weight:950;font-size:17px;box-shadow:0 9px 21px rgba(0,0,0,.15);}
+  .flow-icon{width:62px;height:62px;border-radius:22px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.22);font-size:38px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.30);}
+  .arrow{font-size:34px;color:#FFE08A;font-weight:950;}
+  nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea);display:flex;flex-wrap:wrap;justify-content:center;gap:13px;padding:16px 12px;box-shadow:0 3px 14px rgba(15,23,42,.08);}
+  nav button{font-family:inherit;border:1px solid rgba(37,99,235,.25);background:linear-gradient(180deg,#fff,#EFF6FF);color:#172554;cursor:pointer;border-radius:30px;padding:10px 18px 10px 10px;font-size:17px;font-weight:950;display:inline-flex;align-items:center;gap:10px;transition:.15s;}
+  nav button:hover,nav button.active{transform:translateY(-2px);background:linear-gradient(135deg,var(--azul2),var(--violeta));color:white;border-color:transparent;}
+  .nav-icon{width:54px;height:54px;border-radius:20px;background:linear-gradient(135deg,#DBEAFE,#ECFEFF);display:inline-flex;align-items:center;justify-content:center;font-size:33px;box-shadow:inset 0 0 0 1px rgba(37,99,235,.10);}
+  nav button:hover .nav-icon, nav button.active .nav-icon{background:rgba(255,255,255,.23);}
+  main{max-width:1160px;margin:0 auto;padding:32px 22px 90px;}
+  section{display:none;} section.active{display:block;animation:fade .22s ease;} @keyframes fade{from{opacity:0;transform:translateY(7px);}to{opacity:1;transform:none;}}
+  .panel{background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(248,252,255,.96));border:1px solid rgba(37,99,235,.18);border-radius:28px;padding:32px;box-shadow:var(--sombra);position:relative;overflow:hidden;}
+  .panel::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,var(--azul2),var(--celeste),var(--verde),var(--naranja),var(--violeta));}
+  h2{font-size:clamp(31px,3.5vw,40px);line-height:1.15;margin:0 0 9px;color:#0F172A;font-weight:950;display:flex;align-items:center;gap:13px;}
+  h2::before{content:"";width:34px;height:34px;border-radius:13px;background:linear-gradient(135deg,var(--azul2),var(--celeste));box-shadow:0 0 0 9px rgba(37,99,235,.10);}
+  h3{font-size:25px;line-height:1.25;color:#0F172A;margin:18px 0 10px;}
+  .subtitle{font-size:19px;color:var(--suave);margin:0 0 22px;line-height:1.6;}
+  .notice,.big-idea{background:linear-gradient(135deg,#EFF6FF,#F0FDFA 70%,#FFF7ED);border:1px solid rgba(37,99,235,.22);border-left:9px solid var(--naranja);border-radius:22px;padding:18px 20px;margin:18px 0;font-weight:800;box-shadow:0 8px 18px rgba(15,23,42,.07);}
+  .big-idea strong,.notice strong{display:block;color:#172554;font-size:22px;margin-bottom:6px;}
+  .flow-diagram{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin:24px 0;}
+  .flow-pill{background:#fff;border:1px solid rgba(37,99,235,.20);border-radius:999px;padding:13px 18px;font-weight:950;box-shadow:0 8px 18px rgba(15,23,42,.08);}
+  .example-grid,.quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin:20px 0;}
+  .example-card,.quick-card{background:#fff;border:1px solid var(--linea);border-radius:24px;padding:20px;box-shadow:0 8px 18px rgba(15,23,42,.08);}
+  .logo{width:86px;height:86px;border-radius:26px;background:linear-gradient(135deg,#DBEAFE,#ECFEFF);display:flex;align-items:center;justify-content:center;font-size:54px;margin-bottom:12px;box-shadow:0 8px 18px rgba(15,23,42,.10);}
+  .example-card strong,.quick-card strong{font-size:24px;color:#0F172A;display:block;margin-bottom:7px;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;}
+  .flip-card{height:255px;perspective:1000px;cursor:pointer;outline:none;}
+  .flip-inner{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;}
+  .flip-card.flipped .flip-inner{transform:rotateY(180deg);} .flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;padding:24px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 10px 22px rgba(15,23,42,.13);}
+  .flip-front{background:linear-gradient(180deg,#fff,#F8FCFF);border:1px solid var(--linea);align-items:center;text-align:center;border-top:8px solid var(--azul2);} .flip-card:nth-child(2n) .flip-front{border-top-color:var(--verde);} .flip-card:nth-child(3n) .flip-front{border-top-color:var(--naranja);} .flip-card:nth-child(4n) .flip-front{border-top-color:var(--violeta);}
+  .flip-front .emoji{width:104px;height:104px;border-radius:31px;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(135deg,#DBEAFE,#ECFEFF);margin-bottom:16px;box-shadow:0 9px 19px rgba(15,23,42,.11);}
+  .term{font-size:25px;font-weight:950;color:#0F172A;line-height:1.15;} .hint{font-size:15px;color:var(--suave);font-weight:850;margin-top:9px;}
+  .flip-back{transform:rotateY(180deg);background:linear-gradient(135deg,#1E3A8A,#0EA5E9);color:white;font-size:19px;line-height:1.55;font-weight:800;}
+  .question{background:#fff;border:1px solid var(--linea);border-radius:24px;padding:22px;box-shadow:0 8px 18px rgba(15,23,42,.08);margin-top:18px;}
+  .question h3{margin:0 0 15px;font-size:24px;}.options{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .option{font-family:inherit;text-align:left;cursor:pointer;border:1px solid var(--linea);background:#F8FAFC;color:#172554;border-radius:18px;padding:15px 16px;font-weight:900;font-size:18px;transition:.15s ease;}
+  .option:hover{transform:translateY(-1px);border-color:var(--azul2);background:#EFF6FF;} .option.selected{outline:4px solid rgba(37,99,235,.22);border-color:var(--azul2);background:#DBEAFE;} .option.correct{background:#DCFCE7;border-color:#16A34A;color:#14532D;} .option.wrong{background:#FEE2E2;border-color:#DC2626;color:#7F1D1D;}
+  .score-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0 20px;}.pill{background:#fff;border:1px solid var(--linea);border-radius:999px;padding:12px 18px;font-weight:950;color:#0F172A;box-shadow:0 4px 12px rgba(15,23,42,.06);font-size:18px;} .score{background:linear-gradient(135deg,var(--azul2),var(--violeta));color:white;border:none;}
+  .btn{font-family:inherit;border:none;cursor:pointer;background:linear-gradient(135deg,var(--azul2),var(--violeta));color:white;border-radius:30px;padding:15px 28px;font-weight:950;font-size:19px;box-shadow:0 5px 13px rgba(37,99,235,.24);margin:8px 8px 8px 0;} .btn.secondary{background:linear-gradient(135deg,#64748B,#334155);} .btn:disabled{opacity:.55;cursor:not-allowed;}
+  .feedback{font-weight:950;margin-top:14px;font-size:20px;line-height:1.45;} .ok{color:#047857}.warn{color:#B91C1C}.info{color:#1D4ED8}
+  .drag-wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:20px;margin-top:20px;} .pool,.zones{background:#fff;border:1px solid var(--linea);border-radius:24px;padding:18px;box-shadow:0 8px 18px rgba(15,23,42,.08);} .pool{min-height:300px;}
+  .chip{display:inline-flex;align-items:center;margin:8px;padding:14px 18px;border-radius:999px;background:linear-gradient(180deg,#fff,#EFF6FF);border:1px solid rgba(37,99,235,.22);box-shadow:0 4px 10px rgba(15,23,42,.08);font-size:18px;font-weight:950;cursor:grab;user-select:none;line-height:1.25;} .chip::before{content:"🧩";font-size:25px;margin-right:8px;}.chip.selected{outline:4px solid rgba(37,99,235,.22);border-color:var(--azul2);} .chip.correct{background:#DCFCE7;border-color:#16A34A;color:#14532D;cursor:default;} .chip.wrong{background:#FEE2E2;border-color:#DC2626;color:#7F1D1D;cursor:default;} .chip.locked{cursor:default;}
+  .zone{min-height:150px;border:2px dashed #B8C7D9;border-radius:22px;padding:16px;margin-bottom:16px;background:#F8FAFC;} .zone.dragover{border-color:var(--azul2);background:#EFF6FF;} .zone h3{margin:0 0 6px;font-size:26px;display:flex;align-items:center;gap:10px;} .zone-hint{display:block;margin:0 0 13px 56px;color:#64748B;font-size:13px;font-weight:800;line-height:1.25;}
+  .zone[data-zone="entrada"] h3::before{content:"📥";font-size:42px;} .zone[data-zone="proceso"] h3::before{content:"⚙️";font-size:42px;} .zone[data-zone="salida"] h3::before{content:"📤";font-size:42px;} .zone[data-zone="almacenamiento"] h3::before{content:"💾";font-size:42px;}
+  textarea,input{width:100%;font-family:inherit;font-size:18px;border:1px solid var(--linea);border-radius:18px;padding:14px;background:#F8FAFC;color:#0F172A;} textarea{min-height:95px;resize:vertical;}
+  .write-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:18px;}.write-box{background:#fff;border:1px solid var(--linea);border-radius:22px;padding:18px;box-shadow:0 8px 18px rgba(15,23,42,.08);}
+  .footer-fixed{position:fixed;left:0;right:0;bottom:0;background:#0F172A;color:#E0F2FE;text-align:center;font-weight:900;padding:13px 10px;z-index:20;box-shadow:0 -3px 14px rgba(0,0,0,.16);}
+  @media(max-width:850px){body{font-size:17px;} header{padding:30px 12px 24px;} h1{font-size:clamp(31px,8vw,44px);} header p{font-size:17px;} nav button{font-size:14px;padding:8px 10px;} .nav-icon{width:42px;height:42px;font-size:26px;} main{padding:18px 10px 78px;} .panel{padding:19px;border-radius:20px;} h2{font-size:28px;} h3{font-size:22px;} .options,.drag-wrap{grid-template-columns:1fr;} .flip-card{height:220px;} .flip-front .emoji{width:78px;height:78px;font-size:46px;} .flip-back{font-size:16px;} .flow-icon{width:42px;height:42px;font-size:26px;} .flow-step{font-size:13px;padding:7px 10px 7px 7px;} .arrow{font-size:24px;} .logo{width:60px;height:60px;font-size:36px;} .chip{font-size:15.5px;} .zone h3{font-size:22px;} .zone-hint{font-size:12px;margin-left:48px;} .question h3{font-size:21px;} .option{font-size:16px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="badge"><span>🖥️</span> Ciencias de la Computación · 7.º EBI</div>
+  <h1>Hardware, Software y Proceso de la Información</h1>
+  <p>Definiciones claras, ejemplos simples y actividades interactivas para repasar</p>
+  <div class="hero-flow" aria-hidden="true">
+    <span class="flow-step"><span class="flow-icon">📥</span>Entrada</span><span class="arrow">→</span>
+    <span class="flow-step"><span class="flow-icon">⚙️</span>Proceso</span><span class="arrow">→</span>
+    <span class="flow-step"><span class="flow-icon">💾</span>Guarda</span><span class="arrow">→</span>
+    <span class="flow-step"><span class="flow-icon">📤</span>Salida</span>
+  </div>
+</header>
+<nav aria-label="Navegación">
+  <button class="active" data-tab="explica"><span class="nav-icon">👀</span><span>1. Explicación</span></button>
+  <button data-tab="tarjetas"><span class="nav-icon">🧠</span><span>2. Tarjetas</span></button>
+  <button data-tab="actividad"><span class="nav-icon">✍️</span><span>3. Actividad</span></button>
+  <button data-tab="quiz"><span class="nav-icon">✅</span><span>4. Quiz</span></button>
+  <button data-tab="arrastrar"><span class="nav-icon">🧩</span><span>5. Arrastrar</span></button>
+</nav>
+<main>
+  <section id="explica" class="active">
+    <div class="panel">
+      <h2>¿Qué hace una computadora con la información?</h2>
+      <p class="subtitle">Primero repasamos hardware y software. Luego vemos cómo un dispositivo recibe datos, los procesa, a veces los guarda y muestra un resultado.</p>
+      <div class="big-idea"><strong>Idea principal</strong>Un dispositivo digital necesita <b>hardware</b> y <b>software</b>. El hardware son las partes físicas. El software son los programas. Juntos permiten trabajar con información.</div>
+      <div class="flow-diagram"><span class="flow-pill">📥 Entrada</span><span class="arrow">→</span><span class="flow-pill">⚙️ Procesamiento</span><span class="arrow">→</span><span class="flow-pill">💾 Almacenamiento</span><span class="arrow">→</span><span class="flow-pill">📤 Salida</span></div>
+      <h3>Definiciones para copiar</h3>
+      <div class="example-grid">
+        <div class="example-card"><div class="logo">🖥️</div><strong>Hardware</strong><p>Son las partes físicas de un dispositivo. Se pueden tocar.</p><p><b>Ejemplos:</b> pantalla, teclado, mouse, cámara, parlantes, impresora.</p></div>
+        <div class="example-card"><div class="logo">💿</div><strong>Software</strong><p>Son los programas o aplicaciones que permiten usar el dispositivo.</p><p><b>Ejemplos:</b> Windows, Android, Chrome, WhatsApp, YouTube, juegos.</p></div>
+        <div class="example-card"><div class="logo">⚙️</div><strong>Sistema operativo</strong><p>Es el software principal. Ayuda a que el dispositivo funcione y coordina el hardware y las aplicaciones.</p><p><b>Ejemplos:</b> Windows, Android, Linux, iOS.</p></div>
+        <div class="example-card"><div class="logo">🔁</div><strong>Proceso de información</strong><p>Es el recorrido que hace la información: entra, se procesa, puede guardarse y luego se muestra como salida.</p></div>
+      </div>
+      <h3>Ejemplos simples</h3>
+      <div class="quick-grid">
+        <div class="quick-card"><div class="logo">📸</div><strong>Sacar una foto</strong><p><b>Entrada:</b> cámara. <b>Proceso:</b> el celular arma la imagen. <b>Guarda:</b> galería. <b>Salida:</b> pantalla.</p></div>
+        <div class="quick-card"><div class="logo">💬</div><strong>Escribir un mensaje</strong><p><b>Entrada:</b> teclado o pantalla táctil. <b>Proceso:</b> la app interpreta. <b>Guarda:</b> chat. <b>Salida:</b> mensaje visible.</p></div>
+        <div class="quick-card"><div class="logo">🎮</div><strong>Jugar un videojuego</strong><p><b>Entrada:</b> controles. <b>Proceso:</b> el juego calcula acciones. <b>Salida:</b> imagen y sonido.</p></div>
+        <div class="quick-card"><div class="logo">🖨️</div><strong>Imprimir una tarea</strong><p><b>Entrada:</b> elegir imprimir. <b>Proceso:</b> el sistema envía datos. <b>Salida:</b> hoja impresa.</p></div>
+      </div>
+      <div class="notice"><strong>Para recordar</strong>No todo lo que se ve en pantalla es hardware. Muchas cosas que usamos son software: apps, juegos, navegadores y sistema operativo.</div>
+    </div>
+  </section>
+  <section id="tarjetas">
+    <div class="panel">
+      <h2>Tarjetas de definiciones</h2>
+      <p class="subtitle">Tocá cada tarjeta para ver la explicación. Luego copiá las definiciones más importantes en el cuaderno.</p>
+      <div class="cards">
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front"><div class="emoji">🖥️</div><div class="term">Hardware</div><div class="hint">Tocá para ver</div></div><div class="flip-back">Partes físicas que se pueden tocar: teclado, mouse, pantalla, cámara, parlantes o impresora.</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front"><div class="emoji">💿</div><div class="term">Software</div><div class="hint">Tocá para ver</div></div><div class="flip-back">Programas y aplicaciones que permiten realizar tareas en un dispositivo.</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front"><div class="emoji">⚙️</div><div class="term">Sistema operativo</div><div class="hint">Tocá para ver</div></div><div class="flip-back">Software principal que permite usar el dispositivo y coordina el hardware y las apps.</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front"><div class="emoji">📥</div><div class="term">Entrada</div><div class="hint">Tocá para ver</div></div><div class="flip-back">Es la información o acción que ingresa al dispositivo. Ejemplo: escribir, tocar la pantalla o sacar una foto.</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front"><div class="emoji">⚙️</div><div class="term">Procesamiento</div><div class="hint">Tocá para ver</div></div><div class="flip-back">Es cuando el dispositivo interpreta o transforma los datos para obtener un resultado.</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front"><div class="emoji">💾</div><div class="term">Almacenamiento</div><div class="hint">Tocá para ver</div></div><div class="flip-back">Es guardar información para usarla después. Ejemplo: fotos, archivos, mensajes o tareas.</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front"><div class="emoji">📤</div><div class="term">Salida</div><div class="hint">Tocá para ver</div></div><div class="flip-back">Es el resultado que muestra el dispositivo. Ejemplo: imagen en pantalla, sonido o impresión.</div></div></div>
+        <div class="flip-card" tabindex="0"><div class="flip-inner"><div class="flip-front"><div class="emoji">📱</div><div class="term">Aplicación</div><div class="hint">Tocá para ver</div></div><div class="flip-back">Software pensado para una tarea concreta. Ejemplo: WhatsApp, YouTube, CREA, Chrome o un juego.</div></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="actividad">
+    <div class="panel">
+      <h2>Actividad para el cuaderno</h2>
+      <p class="subtitle">Elegí una situación y completá con tus palabras. Después se corrige en común.</p>
+      <div class="notice"><strong>Consigna</strong>Para cada situación, indicá qué hardware aparece, qué software se usa y qué sucede con la información.</div>
+      <div class="write-grid">
+        <div class="write-box"><div class="logo">📸</div><strong>Situación 1: sacar una foto</strong><p>¿Qué dato entra? ¿Qué hardware se usa? ¿Se guarda? ¿Dónde aparece la salida?</p><textarea placeholder="Escribí tu respuesta..."></textarea></div>
+        <div class="write-box"><div class="logo">💬</div><strong>Situación 2: enviar un mensaje</strong><p>¿Qué hardware usás? ¿Qué software usás? ¿Qué resultado aparece?</p><textarea placeholder="Escribí tu respuesta..."></textarea></div>
+        <div class="write-box"><div class="logo">🎮</div><strong>Situación 3: jugar un videojuego</strong><p>¿Qué entra? ¿Qué procesa el juego? ¿Qué salida ves o escuchás?</p><textarea placeholder="Escribí tu respuesta..."></textarea></div>
+        <div class="write-box"><div class="logo">🔎</div><strong>Situación 4: buscar información</strong><p>¿Qué escribís? ¿Qué programa usás? ¿Qué resultado muestra la pantalla?</p><textarea placeholder="Escribí tu respuesta..."></textarea></div>
+      </div>
+    </div>
+  </section>
+  <section id="quiz">
+    <div class="panel">
+      <h2>Quiz de repaso</h2>
+      <p class="subtitle">Leé bien cada pregunta antes de responder. Algunas opciones son parecidas y hay que pensar la situación.</p>
+      <div class="notice"><strong>Consigna del quiz</strong>Respondé las 12 preguntas. Al terminar, tocá “Finalizar intento”. El quiz te muestra el resultado para revisar los conceptos.</div>
+      <div class="score-row"><span class="pill">Respondidas: <span id="answered">0</span>/12</span><span class="pill score" id="scoreBox" style="display:none;">Puntaje: <span id="score">0</span>/12</span></div>
+      <div id="quizBox"></div>
+      <button class="btn" id="checkQuiz" disabled>Finalizar intento</button>
+      <button class="btn secondary" id="resetQuiz">Reiniciar antes de finalizar</button>
+      <div id="quizFeedback" class="feedback"></div>
+    </div>
+  </section>
+  <section id="arrastrar">
+    <div class="panel">
+      <h2>Arrastrar: entrada, proceso, salida y almacenamiento</h2>
+      <p class="subtitle">Leé bien la consigna y arrastrá cada tarjeta a la zona correcta. También podés tocar una tarjeta y después tocar una zona.</p>
+      <div class="notice"><strong>Consigna importante</strong>Tenés <b>un solo intento</b>. Revisá bien antes de comprobar. Cada tarjeta correcta vale <b>0,5 puntos</b>. Puntaje máximo: <b>10 puntos</b>. Al finalizar, sacá captura de pantalla del resultado para subirlo a CREA.</div>
+      <div class="score-row"><span class="pill">Tarjetas ubicadas: <span id="dragCount">0</span>/20</span><span class="pill score" id="dragScoreBox" style="display:none;">Puntaje: <span id="dragScore">0</span>/10</span></div>
+      <div class="drag-wrap">
+        <div class="pool" id="chipPool"><h3>Tarjetas para clasificar</h3></div>
+        <div class="zones">
+          <div class="zone" data-zone="entrada"><h3>Entrada</h3><span class="zone-hint">Pista: lo que entra.</span></div>
+          <div class="zone" data-zone="proceso"><h3>Procesamiento</h3><span class="zone-hint">Pista: lo que el equipo piensa o calcula.</span></div>
+          <div class="zone" data-zone="almacenamiento"><h3>Almacenamiento</h3><span class="zone-hint">Pista: queda guardado.</span></div>
+          <div class="zone" data-zone="salida"><h3>Salida</h3><span class="zone-hint">Pista: lo que vemos, escuchamos o sale impreso.</span></div>
+        </div>
+      </div>
+      <button class="btn" id="checkDrag" disabled>Comprobar</button>
+      <button class="btn secondary" id="resetDrag">Reiniciar</button>
+      <div id="dragFeedback" class="feedback"></div>
+    </div>
+  </section>
+</main>
+<div class="footer-fixed">Ciencias de la Computación · 7.º EBI · Hardware, software y proceso de información</div>
+<script>
+function shuffle(a){const arr=[...a];for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+const tabs=document.querySelectorAll('nav button');
+tabs.forEach(btn=>btn.addEventListener('click',()=>{tabs.forEach(b=>b.classList.remove('active'));document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));btn.classList.add('active');document.getElementById(btn.dataset.tab).classList.add('active');}));
+document.querySelectorAll('.flip-card').forEach(card=>{card.addEventListener('click',()=>card.classList.toggle('flipped'));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.classList.toggle('flipped');}});});
+const APP_PREFIX='hw_sw_epas_7mo_v3_';
+function getJSON(k){try{return JSON.parse(localStorage.getItem(APP_PREFIX+k));}catch(e){return null;}}
+function setJSON(k,v){localStorage.setItem(APP_PREFIX+k,JSON.stringify(v));}
+const questions=[
+ {q:'Una computadora tiene pantalla, teclado y mouse, pero no tiene sistema operativo instalado. ¿Qué problema principal habría?',a:[['Sería difícil usarla, porque falta el software principal que organiza el funcionamiento',true],['Funcionaría mejor porque tendría menos programas',false],['Solo podría imprimir, pero no mostrar imágenes',false],['El hardware se convertiría automáticamente en software',false]]},
+ {q:'¿Cuál opción explica mejor la relación entre hardware y software?',a:[['El hardware son las partes físicas y el software indica qué tareas realizar',true],['El hardware son las aplicaciones y el software son los cables',false],['El software se puede tocar y el hardware no',false],['No se relacionan, funcionan siempre por separado',false]]},
+ {q:'Cuando tocás la pantalla del celular para abrir WhatsApp, ¿qué combinación aparece?',a:[['Hardware: pantalla táctil / Software: WhatsApp y sistema operativo',true],['Hardware: WhatsApp / Software: dedo y pantalla',false],['Solo software, porque no se toca nada físico',false],['Solo hardware, porque las aplicaciones no intervienen',false]]},
+ {q:'El sistema operativo es un tipo de software.',a:[['Verdadero',true],['Falso',false]]},
+ {q:'¿Cuál de estas opciones tiene solamente software?',a:[['Windows, Android, Google Chrome',true],['Teclado, pantalla, mouse',false],['Cámara, micrófono, impresora',false],['Disco, parlantes, batería',false]]},
+ {q:'¿Cuál de estas opciones tiene solamente hardware?',a:[['Pantalla, cámara, teclado',true],['Android, YouTube, videojuego',false],['Windows, Chrome, WhatsApp',false],['Sistema operativo, app, navegador',false]]},
+ {q:'Cuando escribís una búsqueda en Google, ¿qué sería la entrada?',a:[['Las palabras que escribís con el teclado o pantalla táctil',true],['Los resultados que aparecen en pantalla',false],['La página guardada en favoritos',false],['El sonido de los parlantes',false]]},
+ {q:'Cuando el celular ordena y muestra los resultados de una búsqueda, eso se relaciona más con:',a:[['Procesamiento',true],['Entrada',false],['Salida únicamente',false],['Hardware únicamente',false]]},
+ {q:'Guardar una tarea en una carpeta se relaciona principalmente con:',a:[['Almacenamiento',true],['Salida',false],['Entrada',false],['Apagar el dispositivo',false]]},
+ {q:'La impresora mostrando una hoja con el trabajo terminado es un ejemplo de:',a:[['Salida',true],['Entrada',false],['Contraseña',false],['Sistema operativo únicamente',false]]},
+ {q:'Si saco una foto con el celular, ¿qué opción está mejor ordenada?',a:[['Entrada: cámara capta imagen / Proceso: el celular arma la foto / Almacenamiento: se guarda / Salida: se ve en pantalla',true],['Entrada: pantalla muestra la foto / Proceso: se guarda / Salida: cámara capta imagen',false],['Hardware: galería / Software: cámara física / Salida: contraseña',false],['La foto solo es salida y no pasa por ninguna otra etapa',false]]},
+ {q:'¿Qué frase resume mejor el proceso de información?',a:[['La información entra, se procesa, puede guardarse y luego aparece como salida',true],['La información solo se guarda y nunca se muestra',false],['Todo es hardware y no existen programas',false],['El sistema operativo solo sirve para decorar la pantalla',false]]}
+]
+const quizBox=document.getElementById('quizBox'), answered=document.getElementById('answered'), checkQuizBtn=document.getElementById('checkQuiz'), resetQuizBtn=document.getElementById('resetQuiz');
+function renderQuiz(){quizBox.innerHTML='';questions.forEach((item,i)=>{const q=document.createElement('div');q.className='question';q.innerHTML='<h3>'+(i+1)+'. '+item.q+'</h3><div class="options"></div>';const opts=q.querySelector('.options');shuffle(item.a).forEach(opt=>{const b=document.createElement('button');b.className='option';b.textContent=opt[0];b.dataset.correct=opt[1]?'1':'0';b.addEventListener('click',()=>{q.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');updateAnswered();});opts.appendChild(b);});quizBox.appendChild(q);});document.getElementById('scoreBox').style.display='none';document.getElementById('quizFeedback').textContent='';document.getElementById('score').textContent='0';checkQuizBtn.textContent='Finalizar intento';resetQuizBtn.disabled=false;updateAnswered();}
+function updateAnswered(){let count=0;document.querySelectorAll('#quizBox .question').forEach(q=>{if(q.querySelector('.option.selected'))count++;});answered.textContent=count;checkQuizBtn.disabled=count!==questions.length;}
+checkQuizBtn.addEventListener('click',()=>{let correct=0;document.querySelectorAll('#quizBox .question').forEach(q=>{q.querySelectorAll('.option').forEach(b=>{b.disabled=true;if(b.dataset.correct==='1')b.classList.add('correct');if(b.classList.contains('selected')&&b.dataset.correct!=='1')b.classList.add('wrong');});const s=q.querySelector('.option.selected');if(s&&s.dataset.correct==='1')correct++;});document.getElementById('scoreBox').style.display='inline-block';document.getElementById('score').textContent=correct;const fb=document.getElementById('quizFeedback');fb.className='feedback '+(correct>=8?'ok':'warn');fb.textContent='Resultado: '+correct+'/12. Revisá las respuestas en verde y rojo antes de continuar.';checkQuizBtn.disabled=true;checkQuizBtn.textContent='Quiz finalizado';resetQuizBtn.disabled=true;});
+resetQuizBtn.addEventListener('click',()=>renderQuiz());renderQuiz();
+const dragItems=[
+ {t:'Escribir con el teclado',z:'entrada'},{t:'Tocar la pantalla',z:'entrada'},{t:'Sacar una foto con cámara',z:'entrada'},{t:'Hablar por micrófono',z:'entrada'},{t:'Escanear un código QR',z:'entrada'},
+ {t:'El celular interpreta el mensaje',z:'proceso'},{t:'El juego calcula el movimiento',z:'proceso'},{t:'La computadora busca resultados',z:'proceso'},{t:'La app organiza los datos',z:'proceso'},{t:'El sistema decide qué mostrar',z:'proceso'},
+ {t:'Guardar una foto',z:'almacenamiento'},{t:'Archivo en una carpeta',z:'almacenamiento'},{t:'Mensaje guardado en el chat',z:'almacenamiento'},{t:'Video guardado en memoria',z:'almacenamiento'},{t:'Documento guardado en la nube',z:'almacenamiento'},
+ {t:'Imagen en pantalla',z:'salida'},{t:'Sonido por parlantes',z:'salida'},{t:'Hoja impresa',z:'salida'},{t:'Notificación visible',z:'salida'},{t:'Resultado de búsqueda en pantalla',z:'salida'}
+]
+const pool=document.getElementById('chipPool'), checkDragBtn=document.getElementById('checkDrag'), resetDragBtn=document.getElementById('resetDrag');let selectedChip=null, dragLocked=false;
+function buildChip(it,idx,locked=false,chosen='',correct=null){const chip=document.createElement('span');chip.className='chip';chip.textContent=it.t;chip.draggable=!locked;chip.dataset.zone=it.z;chip.dataset.id=idx;chip.dataset.chosen=chosen;chip.id='chip'+idx+'_'+Math.random().toString(16).slice(2);if(locked){chip.classList.add('locked');if(correct===true)chip.classList.add('correct');if(correct===false)chip.classList.add('wrong');return chip;}chip.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',chip.id));chip.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(c=>c.classList.remove('selected'));selectedChip=chip;chip.classList.add('selected');const fb=document.getElementById('dragFeedback');fb.className='feedback info';fb.textContent='Ahora tocá una zona para ubicar la tarjeta. Revisá bien: hay un solo intento.';});return chip;}
+function renderDrag(){selectedChip=null;const stored=getJSON('drag_final');dragLocked=!!(stored&&stored.completed);pool.innerHTML='<h3>Tarjetas para clasificar</h3>';document.querySelectorAll('.zone').forEach(z=>z.querySelectorAll('.chip').forEach(c=>c.remove()));if(dragLocked){stored.items.forEach(item=>{const chip=buildChip(dragItems[item.id],item.id,true,item.chosen,item.correct);const zone=document.querySelector('.zone[data-zone="'+item.chosen+'"]')||pool;zone.appendChild(chip);});document.getElementById('dragCount').textContent='20';document.getElementById('dragScoreBox').style.display='inline-block';document.getElementById('dragScore').textContent=stored.score;checkDragBtn.disabled=true;checkDragBtn.textContent='Intento finalizado';resetDragBtn.disabled=true;const fb=document.getElementById('dragFeedback');fb.className='feedback '+(stored.score>=7?'ok':'warn');fb.textContent='Intento finalizado. Puntaje: '+stored.score+'/10. Sacá captura de pantalla del resultado para subirlo a CREA.';return;}shuffle(dragItems.map((_,i)=>i)).forEach(idx=>pool.appendChild(buildChip(dragItems[idx],idx)));document.getElementById('dragScoreBox').style.display='none';document.getElementById('dragScore').textContent='0';checkDragBtn.textContent='Comprobar intento';resetDragBtn.disabled=false;const fb=document.getElementById('dragFeedback');fb.className='feedback info';fb.textContent='Leé bien y arrastrá con cuidado. Cuando compruebes, se termina el único intento.';updateDragCount();}
+function moveChip(chip,zone){if(!chip||dragLocked)return;chip.classList.remove('selected','correct','wrong');chip.dataset.chosen=zone.dataset.zone;zone.appendChild(chip);selectedChip=null;updateDragCount();}
+function updateDragCount(){const count=document.querySelectorAll('.zone .chip').length;document.getElementById('dragCount').textContent=count;checkDragBtn.disabled=count!==dragItems.length||dragLocked;}
+document.querySelectorAll('.zone').forEach(zone=>{zone.addEventListener('dragover',e=>{if(!dragLocked){e.preventDefault();zone.classList.add('dragover');}});zone.addEventListener('dragleave',()=>zone.classList.remove('dragover'));zone.addEventListener('drop',e=>{e.preventDefault();zone.classList.remove('dragover');moveChip(document.getElementById(e.dataTransfer.getData('text/plain')),zone);});zone.addEventListener('click',()=>{if(selectedChip)moveChip(selectedChip,zone);});});
+checkDragBtn.addEventListener('click',()=>{if(dragLocked)return;const chips=[...document.querySelectorAll('.zone .chip')];if(chips.length!==dragItems.length)return;let correct=0;const items=chips.map(ch=>{const ok=ch.dataset.zone===ch.dataset.chosen;ch.classList.remove('correct','wrong','selected');ch.classList.add(ok?'correct':'wrong','locked');ch.draggable=false;if(ok)correct++;return {id:Number(ch.dataset.id),chosen:ch.dataset.chosen,correct:ok};});const score=Number((correct*0.5).toFixed(1));document.getElementById('dragScoreBox').style.display='inline-block';document.getElementById('dragScore').textContent=score;const fb=document.getElementById('dragFeedback');fb.className='feedback '+(score>=7?'ok':'warn');fb.textContent='Intento finalizado. Correctas: '+correct+'/20. Puntaje: '+score+'/10. Sacá captura de pantalla del resultado para subirlo a CREA.';dragLocked=true;checkDragBtn.disabled=true;checkDragBtn.textContent='Intento finalizado';resetDragBtn.disabled=true;setJSON('drag_final',{completed:true,correct,score,items});});
+resetDragBtn.addEventListener('click',()=>{if(!dragLocked){localStorage.removeItem(APP_PREFIX+'drag_final');renderDrag();}});renderDrag();
+</script>
+</body>
+</html>
