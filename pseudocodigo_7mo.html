@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pseudocódigo 7.º - Guía interactiva</title>
+  <style>
+    :root{
+      --azul:#1e5bb8;
+      --violeta:#6d3bd1;
+      --verde:#0f8b5f;
+      --naranja:#f28c28;
+      --rojo:#d64545;
+      --celeste:#e8f2ff;
+      --lila:#f3ecff;
+      --menta:#e8fff5;
+      --durazno:#fff2df;
+      --gris:#263238;
+      --borde:#d9e2ef;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      color:var(--gris);
+      background:linear-gradient(135deg,#eef6ff,#fff7ec);
+      font-size:20px;
+      line-height:1.45;
+    }
+    .wrap{max-width:1180px;margin:0 auto;padding:24px;}
+    header{
+      background:linear-gradient(135deg,#163c8c,#6d3bd1);
+      color:white;
+      border-radius:26px;
+      padding:28px;
+      box-shadow:0 12px 28px rgba(20,40,80,.18);
+      border:4px solid rgba(255,255,255,.45);
+    }
+    h1{font-size:48px;margin:0 0 8px;text-align:center;letter-spacing:.4px;}
+    .sub{font-size:23px;text-align:center;margin:0;opacity:.95;font-weight:700;}
+    .tabs{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0;justify-content:center;}
+    .tab{
+      border:0;border-radius:18px;padding:14px 18px;font-size:21px;font-weight:800;
+      background:white;color:#173b73;cursor:pointer;box-shadow:0 5px 14px rgba(0,0,0,.12);
+    }
+    .tab.active{background:#173b73;color:white;transform:translateY(-2px);}
+    section{display:none;}
+    section.active{display:block;}
+    .panel{border-radius:24px;padding:22px;margin-bottom:20px;box-shadow:0 8px 20px rgba(0,0,0,.10);border:3px solid white;}
+    .def{background:var(--lila);border-color:#d7c7ff;}
+    .ex{background:var(--durazno);border-color:#ffd39a;}
+    .act{background:var(--menta);border-color:#a9eccf;}
+    h2{font-size:34px;margin:0 0 14px;display:flex;align-items:center;gap:10px;}
+    h3{font-size:26px;margin:18px 0 10px;}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;}
+    .card{background:white;border:2px solid var(--borde);border-radius:18px;padding:16px;box-shadow:0 5px 12px rgba(0,0,0,.08);}
+    .badge{display:inline-block;border-radius:999px;padding:6px 12px;font-size:17px;font-weight:800;color:white;margin-bottom:8px;}
+    .b-v{background:var(--violeta)} .b-a{background:var(--azul)} .b-n{background:var(--naranja)} .b-g{background:var(--verde)} .b-r{background:var(--rojo)}
+    code, pre{font-family:Consolas, Monaco, monospace;}
+    pre{
+      background:#111827;color:#f8fafc;border-radius:18px;padding:16px;font-size:19px;line-height:1.45;
+      overflow:auto;border:4px solid #334155;white-space:pre-wrap;
+    }
+    .algo{
+      background:#fff;border-left:8px solid var(--naranja);padding:12px 16px;border-radius:14px;margin:10px 0;
+    }
+    ol.big li, ul.big li{margin:7px 0;}
+    .exercise{background:white;border:3px solid #b9ead5;border-radius:20px;padding:16px;margin:14px 0;}
+    .exercise h3{margin-top:0;color:#0a6d4b;}
+    .pill{display:inline-block;background:#e7f0ff;color:#184a92;border:2px solid #b8d2ff;border-radius:999px;padding:4px 10px;margin:2px;font-weight:800;font-size:17px;}
+    textarea{
+      width:100%;min-height:150px;border:3px solid #b5c7da;border-radius:16px;padding:12px;font-size:20px;font-family:Consolas, monospace;background:#fbfdff;
+    }
+    .hint{background:#fff8d8;border:2px solid #f1d36b;border-radius:14px;padding:10px 12px;font-size:18px;margin:10px 0;}
+    .sortbox{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0;}
+    .line{
+      background:#f9fbff;border:3px solid #bdd3ef;border-radius:14px;padding:12px;cursor:grab;font-family:Consolas, monospace;font-size:19px;
+      display:flex;gap:10px;align-items:center;
+    }
+    .line.dragging{opacity:.45;}
+    .num{background:#173b73;color:white;border-radius:50%;min-width:34px;height:34px;text-align:center;line-height:34px;font-family:Arial;font-weight:900;}
+    .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
+    button.action{border:0;border-radius:14px;padding:12px 16px;font-size:19px;font-weight:900;cursor:pointer;background:#173b73;color:white;}
+    button.secondary{background:#6b7280;}
+    .feedback{font-weight:900;font-size:20px;margin-top:10px;padding:10px;border-radius:12px;display:none;}
+    .ok{background:#dcfce7;color:#166534;border:2px solid #86efac;}
+    .bad{background:#fee2e2;color:#991b1b;border:2px solid #fca5a5;}
+    .solution{display:none;background:#f0f7ff;border:3px solid #a8c7ef;border-radius:18px;padding:14px;margin-top:12px;}
+    .mini-title{font-size:22px;font-weight:900;color:#173b73;margin:0 0 8px;}
+    .note{font-weight:800;color:#6b3b00;}
+    footer{text-align:center;font-weight:800;color:#5b6470;margin:20px 0 6px;font-size:18px;}
+    @media(max-width:720px){body{font-size:18px}.wrap{padding:12px}h1{font-size:34px}.sub{font-size:19px}h2{font-size:28px}.tab{font-size:18px}pre{font-size:16px}.line{font-size:16px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Guía interactiva: Pseudocódigo</h1>
+      <p class="sub">Definiciones claras · ejemplos cotidianos · ejercicios para practicar</p>
+    </header>
+
+    <nav class="tabs" aria-label="Secciones">
+      <button class="tab active" data-tab="definiciones">📘 Definiciones</button>
+      <button class="tab" data-tab="ejemplos">💡 Ejemplos</button>
+      <button class="tab" data-tab="actividades">📝 Actividades</button>
+    </nav>
+
+    <section id="definiciones" class="active">
+      <div class="panel def">
+        <h2>📘 Definiciones importantes</h2>
+        <div class="grid">
+          <div class="card"><span class="badge b-v">Algoritmo</span><p>Es una serie de pasos ordenados que se siguen para resolver una tarea o llegar a un resultado.</p></div>
+          <div class="card"><span class="badge b-v">Pseudocódigo</span><p>Es una forma de escribir un algoritmo con palabras simples, parecidas al lenguaje humano, antes de programarlo.</p></div>
+          <div class="card"><span class="badge b-a">Inicio</span><p>Indica dónde comienza el algoritmo.</p><pre>Inicio</pre></div>
+          <div class="card"><span class="badge b-a">Fin</span><p>Indica dónde termina el algoritmo.</p><pre>Fin</pre></div>
+          <div class="card"><span class="badge b-g">Escribir</span><p>Se usa para mostrar un mensaje en pantalla o pedir un dato.</p><pre>Escribir "Ingrese un dato"</pre></div>
+          <div class="card"><span class="badge b-g">Leer</span><p>Se usa para guardar el dato que escribe el usuario.</p><pre>Leer dato</pre></div>
+          <div class="card"><span class="badge b-n">Variable</span><p>Es un espacio donde se guarda un dato que puede cambiar.</p><pre>precio
+cantidad
+total</pre></div>
+          <div class="card"><span class="badge b-n">Asignación</span><p>Sirve para guardar un resultado en una variable.</p><pre>total &lt;- precio * cantidad</pre></div>
+        </div>
+        <div class="hint"><b>Por ahora trabajamos solo con pasos simples:</b> Inicio, Escribir, Leer, cálculos con variables y Fin. Todavía no usamos decisiones como “Si... Entonces”.</div>
+      </div>
+    </section>
+
+    <section id="ejemplos">
+      <div class="panel ex">
+        <h2>💡 Tres ejemplos variados</h2>
+
+        <div class="card">
+          <h3>Ejemplo 1: Calcular el total de una compra</h3>
+          <p class="mini-title">Algoritmo en pasos:</p>
+          <ol class="big">
+            <li>Iniciar.</li>
+            <li>Pedir el precio de un producto.</li>
+            <li>Pedir la cantidad de productos.</li>
+            <li>Multiplicar el precio por la cantidad.</li>
+            <li>Mostrar el total a pagar.</li>
+            <li>Finalizar.</li>
+          </ol>
+          <p class="mini-title">Pseudocódigo:</p>
+          <pre>Inicio
+   Escribir "Ingrese el precio del producto"
+   Leer precio
+   Escribir "Ingrese la cantidad"
+   Leer cantidad
+   total &lt;- precio * cantidad
+   Escribir "El total a pagar es: ", total
+Fin</pre>
+        </div>
+
+        <div class="card">
+          <h3>Ejemplo 2: Calcular el promedio de dos notas</h3>
+          <p class="mini-title">Algoritmo en pasos:</p>
+          <ol class="big">
+            <li>Iniciar.</li>
+            <li>Pedir la primera nota.</li>
+            <li>Pedir la segunda nota.</li>
+            <li>Sumar las dos notas.</li>
+            <li>Dividir el resultado entre 2.</li>
+            <li>Mostrar el promedio.</li>
+            <li>Finalizar.</li>
+          </ol>
+          <p class="mini-title">Pseudocódigo:</p>
+          <pre>Inicio
+   Escribir "Ingrese la primera nota"
+   Leer nota1
+   Escribir "Ingrese la segunda nota"
+   Leer nota2
+   suma &lt;- nota1 + nota2
+   promedio &lt;- suma / 2
+   Escribir "El promedio es: ", promedio
+Fin</pre>
+        </div>
+
+        <div class="card">
+          <h3>Ejemplo 3: Calcular minutos totales de estudio</h3>
+          <p class="mini-title">Algoritmo en pasos:</p>
+          <ol class="big">
+            <li>Iniciar.</li>
+            <li>Pedir la cantidad de horas de estudio.</li>
+            <li>Pedir la cantidad de minutos extra.</li>
+            <li>Multiplicar las horas por 60.</li>
+            <li>Sumar los minutos extra.</li>
+            <li>Mostrar los minutos totales.</li>
+            <li>Finalizar.</li>
+          </ol>
+          <p class="mini-title">Pseudocódigo:</p>
+          <pre>Inicio
+   Escribir "Ingrese las horas de estudio"
+   Leer horas
+   Escribir "Ingrese los minutos extra"
+   Leer minutosExtra
+   minutosHoras &lt;- horas * 60
+   totalMinutos &lt;- minutosHoras + minutosExtra
+   Escribir "Estudiaste en total: ", totalMinutos, " minutos"
+Fin</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="actividades">
+      <div class="panel act">
+        <h2>📝 Actividades</h2>
+        <div class="hint"><b>Indicaciones:</b> en el ejercicio 1 tenés el algoritmo en pasos como ejemplo. En los ejercicios 2 al 5 escribí el pseudocódigo sin ayuda del algoritmo. Usá Inicio, Escribir, Leer, cálculos y Fin. <b>Cuando terminen toda la actividad, saquen una captura o foto de la pantalla para después subirla a la actividad indicada.</b></div>
+
+        <div class="exercise">
+          <h3>1. Armar pseudocódigo: total de una merienda</h3>
+          <p class="mini-title">Algoritmo en pasos:</p>
+          <ol class="big">
+            <li>Iniciar.</li><li>Pedir el precio de un refresco.</li><li>Pedir el precio de un alfajor.</li><li>Sumar los dos precios.</li><li>Mostrar el total de la merienda.</li><li>Finalizar.</li>
+          </ol>
+          <textarea placeholder="Escribí acá tu pseudocódigo..."></textarea>
+        </div>
+
+        <div class="exercise">
+          <h3>2. Armar pseudocódigo: tiempo total de viaje</h3>
+          <textarea placeholder="Escribí acá tu pseudocódigo..."></textarea>
+        </div>
+
+        <div class="exercise">
+          <h3>3. Armar pseudocódigo: promedio de tres actividades</h3>
+          <textarea placeholder="Escribí acá tu pseudocódigo..."></textarea>
+        </div>
+
+        <div class="exercise">
+          <h3>4. Armar pseudocódigo: total de fotos guardadas</h3>
+          <textarea placeholder="Escribí acá tu pseudocódigo..."></textarea>
+        </div>
+
+        <div class="exercise">
+          <h3>5. Armar pseudocódigo: costo de entradas al cine</h3>
+          <textarea placeholder="Escribí acá tu pseudocódigo..."></textarea>
+        </div>
+
+        <div class="exercise sort-ex" data-answer="Inicio|Escribir &quot;Ingrese el precio del producto&quot;|Leer precio|Escribir &quot;Ingrese la cantidad&quot;|Leer cantidad|total &lt;- precio * cantidad|Escribir &quot;El total es: &quot;, total|Fin">
+          <h3>6. Ordenar pseudocódigo: compra simple</h3>
+          <p>Arrastrá las líneas para que el pseudocódigo quede en el orden correcto.</p>
+          <div class="sortbox">
+            <div class="line" draggable="true">Leer cantidad</div>
+            <div class="line" draggable="true">Inicio</div>
+            <div class="line" draggable="true">Escribir "El total es: ", total</div>
+            <div class="line" draggable="true">Escribir "Ingrese el precio del producto"</div>
+            <div class="line" draggable="true">total &lt;- precio * cantidad</div>
+            <div class="line" draggable="true">Fin</div>
+            <div class="line" draggable="true">Leer precio</div>
+            <div class="line" draggable="true">Escribir "Ingrese la cantidad"</div>
+          </div>
+          <div class="btns"><button class="action check-sort">Comprobar orden</button><button class="action secondary reset-sort">Mezclar otra vez</button></div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="exercise sort-ex" data-answer="Inicio|Escribir &quot;Ingrese los minutos del lunes&quot;|Leer lunes|Escribir &quot;Ingrese los minutos del martes&quot;|Leer martes|Escribir &quot;Ingrese los minutos del miercoles&quot;|Leer miercoles|total &lt;- lunes + martes + miercoles|promedio &lt;- total / 3|Escribir &quot;El total de minutos es: &quot;, total|Escribir &quot;El promedio diario es: &quot;, promedio|Fin">
+          <h3>7. Ordenar pseudocódigo difícil: minutos de estudio</h3>
+          <p>Este es más extenso. Ordená el pseudocódigo para calcular el total y el promedio de minutos de estudio de tres días.</p>
+          <div class="sortbox">
+            <div class="line" draggable="true">Leer martes</div>
+            <div class="line" draggable="true">promedio &lt;- total / 3</div>
+            <div class="line" draggable="true">Escribir "Ingrese los minutos del lunes"</div>
+            <div class="line" draggable="true">Fin</div>
+            <div class="line" draggable="true">Leer miercoles</div>
+            <div class="line" draggable="true">Escribir "El promedio diario es: ", promedio</div>
+            <div class="line" draggable="true">Inicio</div>
+            <div class="line" draggable="true">Escribir "Ingrese los minutos del miercoles"</div>
+            <div class="line" draggable="true">total &lt;- lunes + martes + miercoles</div>
+            <div class="line" draggable="true">Leer lunes</div>
+            <div class="line" draggable="true">Escribir "El total de minutos es: ", total</div>
+            <div class="line" draggable="true">Escribir "Ingrese los minutos del martes"</div>
+          </div>
+          <div class="btns"><button class="action check-sort">Comprobar orden</button><button class="action secondary reset-sort">Mezclar otra vez</button></div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>Recordatorio: un buen pseudocódigo tiene pasos claros, ordenados y fáciles de entender.</footer>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const sections = document.querySelectorAll('section');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        sections.forEach(s => s.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.show-solution, .show-order').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sol = btn.closest('.exercise').querySelector('.solution');
+        sol.style.display = sol.style.display === 'block' ? 'none' : 'block';
+        btn.textContent = sol.style.display === 'block' ? 'Ocultar solución' : (btn.classList.contains('show-order') ? 'Ver solución' : 'Ver posible solución');
+      });
+    });
+
+    let dragged = null;
+    document.querySelectorAll('.sortbox').forEach(box => {
+      box.addEventListener('dragstart', e => {
+        if(e.target.classList.contains('line')){
+          dragged = e.target;
+          e.target.classList.add('dragging');
+        }
+      });
+      box.addEventListener('dragend', e => {
+        if(e.target.classList.contains('line')) e.target.classList.remove('dragging');
+        dragged = null;
+        numberLines(box);
+      });
+      box.addEventListener('dragover', e => {
+        e.preventDefault();
+        const after = getDragAfterElement(box, e.clientY);
+        if(!dragged) return;
+        if(after == null){ box.appendChild(dragged); }
+        else{ box.insertBefore(dragged, after); }
+      });
+      numberLines(box);
+    });
+
+    function getDragAfterElement(container, y){
+      const els = [...container.querySelectorAll('.line:not(.dragging)')];
+      return els.reduce((closest, child) => {
+        const box = child.getBoundingClientRect();
+        const offset = y - box.top - box.height / 2;
+        if(offset < 0 && offset > closest.offset){ return { offset, element: child }; }
+        return closest;
+      }, {offset: Number.NEGATIVE_INFINITY}).element;
+    }
+
+    function cleanText(text){ return text.replace(/\s+/g,' ').trim(); }
+    function numberLines(box){
+      box.querySelectorAll('.line').forEach((line, i) => {
+        let n = line.querySelector('.num');
+        if(!n){
+          n = document.createElement('span');
+          n.className = 'num';
+          line.prepend(n);
+        }
+        n.textContent = i + 1;
+      });
+    }
+
+    document.querySelectorAll('.check-sort').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ex = btn.closest('.sort-ex');
+        const answer = ex.dataset.answer.split('|').map(cleanText);
+        const current = [...ex.querySelectorAll('.line')].map(line => cleanText(line.textContent.replace(/^\d+\s*/,'')));
+        const feedback = ex.querySelector('.feedback');
+        const ok = answer.length === current.length && answer.every((v,i) => v === current[i]);
+        feedback.style.display = 'block';
+        feedback.className = 'feedback ' + (ok ? 'ok' : 'bad');
+        feedback.textContent = ok ? '¡Muy bien! El orden está correcto.' : 'Todavía no está correcto. Revisá el Inicio, los Leer, los cálculos y el Fin.';
+      });
+    });
+
+    document.querySelectorAll('.reset-sort').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const box = btn.closest('.sort-ex').querySelector('.sortbox');
+        const lines = [...box.querySelectorAll('.line')];
+        for(let i = lines.length - 1; i > 0; i--){
+          const j = Math.floor(Math.random() * (i + 1));
+          [lines[i], lines[j]] = [lines[j], lines[i]];
+        }
+        lines.forEach(l => box.appendChild(l));
+        numberLines(box);
+        const feedback = btn.closest('.sort-ex').querySelector('.feedback');
+        feedback.style.display = 'none';
+      });
+    });
+  </script>
+</body>
+</html>
